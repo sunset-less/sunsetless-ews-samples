@@ -1,6 +1,6 @@
-# NETStandardPort.Net8
+# NETStandardPort.Net10
 
-A .NET 8 console application on the async .NET Standard port of the EWS Managed API (`Microsoft.Exchange.WebServices.NETStandard` 1.1.x), switched to the [`Sunsetless.Ews.NETStandard`](https://www.nuget.org/packages/Sunsetless.Ews.NETStandard) package. It:
+A .NET 10 console application on the async .NET Standard port of the EWS Managed API (`Microsoft.Exchange.WebServices.NETStandard` 1.1.x), switched to the [`Sunsetless.Ews.NETStandard`](https://www.nuget.org/packages/Sunsetless.Ews.NETStandard) package. It:
 
 1. lists the five newest messages in the Inbox;
 2. reads the Inbox, Sent Items and Drafts folders at the same time with `Task.WhenAll`;

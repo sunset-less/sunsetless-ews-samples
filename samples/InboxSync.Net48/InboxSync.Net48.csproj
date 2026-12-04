@@ -9,8 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Sunsetless.Ews" Version="2.4.0" />
-    <PackageReference Include="Microsoft.Identity.Client" Version="4.90.1" />
+    <PackageReference Include="Sunsetless.Ews" Version="2.4.1" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.92.0" />
   </ItemGroup>
 
 </Project>

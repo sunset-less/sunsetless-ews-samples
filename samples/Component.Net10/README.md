@@ -1,6 +1,6 @@
-# Component.Net8
+# Component.Net10
 
-A mail component built on the EWS Managed API, as a vendor ships it to other developers, and a .NET 8 application that uses it. The component, `Contoso.MailComponent`, references `Sunsetless.Ews` and supplies its own license key with one call:
+A mail component built on the EWS Managed API, as a vendor ships it to other developers, and a .NET 10 application that uses it. The component, `Contoso.MailComponent`, references `Sunsetless.Ews` and supplies its own license key with one call:
 
 ```csharp
 SunsetlessEws.UseComponentLicense(key);

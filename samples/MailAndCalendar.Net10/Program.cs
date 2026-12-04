@@ -50,7 +50,7 @@ Console.WriteLine("4. A draft: save, read back, change, delete");
 var draft = new EmailMessage(service)
 {
     Subject = $"Sample draft {DateTime.Now:HH:mm:ss}",
-    Body = new MessageBody(BodyType.Text, "Created by the MailAndCalendar.Net8 sample."),
+    Body = new MessageBody(BodyType.Text, "Created by the MailAndCalendar.Net10 sample."),
 };
 draft.ToRecipients.Add(mailbox);
 draft.Save(WellKnownFolderName.Drafts);

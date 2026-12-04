@@ -1,6 +1,6 @@
-# ManyTenants.Net8
+# ManyTenants.Net10
 
-A .NET 8 console application that works the way a hosted product does: one process, several customers, each with its own Microsoft 365 tenant. For every customer it creates an `ExchangeService`, gives it the customer's tenant with `SunsetlessEws.Configure(service, options)` and lists the newest messages in one mailbox. The customers run at the same time, in two rounds:
+A .NET 10 console application that works the way a hosted product does: one process, several customers, each with its own Microsoft 365 tenant. For every customer it creates an `ExchangeService`, gives it the customer's tenant with `SunsetlessEws.Configure(service, options)` and lists the newest messages in one mailbox. The customers run at the same time, in two rounds:
 
 1. the first round signs in to each customer's tenant;
 2. the second round creates new services for the same customers, and they reuse those sign-ins.

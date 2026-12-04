@@ -48,7 +48,7 @@ Console.WriteLine("4. A draft with an attachment: save, read back, load the atta
 var draft = new EmailMessage(service)
 {
     Subject = $"Sample draft {DateTime.Now:HH:mm:ss}",
-    Body = new MessageBody(BodyType.Text, "Created by the NETStandardPort.Net8 sample."),
+    Body = new MessageBody(BodyType.Text, "Created by the NETStandardPort.Net10 sample."),
 };
 draft.ToRecipients.Add(mailbox);
 draft.Attachments.AddFileAttachment("notes.txt", Encoding.UTF8.GetBytes("Attached by the sample."));

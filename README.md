@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://www.nuget.org/packages/Sunsetless.Ews"><img alt="NuGet" src="https://img.shields.io/nuget/v/Sunsetless.Ews?logo=nuget&label=NuGet&color=635BFF"></a>
   <a href="https://www.nuget.org/packages/Sunsetless.Ews.NETStandard"><img alt="NuGet: Sunsetless.Ews.NETStandard" src="https://img.shields.io/nuget/v/Sunsetless.Ews.NETStandard?logo=nuget&label=NuGet%20.NETStandard&color=635BFF"></a>
-  <a href="https://www.nuget.org/packages/Sunsetless.Ews"><img alt=".NET Framework 3.5 to 4.8, .NET 8, 9 and 10" src="https://img.shields.io/badge/.NET-Framework%203.5%E2%80%934.8%20%7C%208%20%7C%209%20%7C%2010-512BD4?logo=dotnet&logoColor=white"></a>
+  <a href="https://www.nuget.org/packages/Sunsetless.Ews"><img alt=".NET Framework 3.5 to 4.8, .NET 8 to 11" src="https://img.shields.io/badge/.NET-Framework%203.5%E2%80%934.8%20%7C%208%E2%80%9311-512BD4?logo=dotnet&logoColor=white"></a>
   <a href="https://sunsetless.com/compatibility"><img alt="EWS Managed API 2.2 on Microsoft Graph" src="https://img.shields.io/badge/EWS%20Managed%20API%202.2-on%20Microsoft%20Graph-0078D4"></a>
   <a href="https://sunsetless.com/compatibility"><img alt="Compatibility list" src="https://img.shields.io/badge/compatibility-list-2EA44F"></a>
   <a href="https://sunsetless.com/trial"><img alt="Free trial key" src="https://img.shields.io/badge/trial%20key-free-F7931E"></a>
@@ -26,7 +26,7 @@
 
 This repository holds:
 
-- six runnable samples: five on `Sunsetless.Ews` (.NET 8, .NET Framework 4.8 and .NET Framework 3.5) and one on `Sunsetless.Ews.NETStandard` (.NET 8, async);
+- six runnable samples: five on `Sunsetless.Ews` (.NET 10, .NET Framework 4.8 and .NET Framework 3.5) and one on `Sunsetless.Ews.NETStandard` (.NET 10, async);
 - [a table of EWS operations, the Microsoft Graph calls behind them, and what behaves differently](docs/ews-to-graph.md);
 - [`Find-EwsApps.ps1`](scripts/Find-EwsApps.ps1), a script for administrators that lists the applications that use EWS in a tenant or hold access to it ([how to read its output](https://sunsetless.com/guides/find-apps-using-ews));
 - the public issue tracker for the package.
@@ -46,7 +46,7 @@ Sunsetless is independent and not affiliated with, endorsed by or sponsored by M
    dotnet add package Sunsetless.Ews
    ```
 
-   Projects can target .NET Framework 3.5 or newer, or .NET 8, 9 and 10. On .NET Framework, after moving from 1.x to 2.0.0, rebuild every project that references the library, because its assemblies are now strong-named. If `Microsoft.Exchange.WebServices` stays in the build through another package, the build uses the Sunsetless DLL and warns with `SUNSETLESS001`.
+   Projects can target .NET Framework 3.5 or newer, or .NET 8 to 11. On .NET Framework, after moving from 1.x to 2.0.0, rebuild every project that references the library, because its assemblies are now strong-named. If `Microsoft.Exchange.WebServices` stays in the build through another package, the build uses the Sunsetless DLL and warns with `SUNSETLESS001`.
 
    An application on the async .NET Standard port replaces that package instead:
 
@@ -72,16 +72,16 @@ More in [Getting started](https://sunsetless.com/docs/getting-started).
 
 ## Samples
 
-Most samples are ordinary EWS Managed API programs. Nothing in their code refers to Sunsetless: they sign in the way existing applications do, with an OAuth token for EWS from MSAL or with Windows credentials for Exchange Server, and the package routes their calls to Microsoft Graph. ManyTenants.Net8 and Component.Net8 add one call each: one for a process that works for several tenants, the other for a component that ships the package inside it.
+Most samples are ordinary EWS Managed API programs. Nothing in their code refers to Sunsetless: they sign in the way existing applications do, with an OAuth token for EWS from MSAL or with Windows credentials for Exchange Server, and the package routes their calls to Microsoft Graph. ManyTenants.Net10 and Component.Net10 add one call each: one for a process that works for several tenants, the other for a component that ships the package inside it.
 
 | Sample | What it shows |
 |---|---|
-| [MailAndCalendar.Net8](samples/MailAndCalendar.Net8) | .NET 8: newest Inbox messages, a search filter with a two-level sort order, the calendar for the next week, and a draft that is saved, read back, changed and deleted |
+| [MailAndCalendar.Net10](samples/MailAndCalendar.Net10) | .NET 10: newest Inbox messages, a search filter with a two-level sort order, the calendar for the next week, and a draft that is saved, read back, changed and deleted |
 | [InboxSync.Net48](samples/InboxSync.Net48) | .NET Framework 4.8: incremental Inbox synchronization with a stored `SyncState`, including what to do with a sync state saved while the application still used EWS |
-| [ManyTenants.Net8](samples/ManyTenants.Net8) | .NET 8: one process for several customers, each with its own Microsoft 365 tenant. Every `ExchangeService` gets its customer's tenant with `SunsetlessEws.Configure(service, options)`, and services of the same tenant share one sign-in. It has its own settings, listed in its README |
+| [ManyTenants.Net10](samples/ManyTenants.Net10) | .NET 10: one process for several customers, each with its own Microsoft 365 tenant. Every `ExchangeService` gets its customer's tenant with `SunsetlessEws.Configure(service, options)`, and services of the same tenant share one sign-in. It has its own settings, listed in its README |
 | [ExchangeServerApp.Net35](samples/ExchangeServerApp.Net35) | .NET Framework 3.5: a service written for Exchange Server, with Windows credentials and Autodiscover or a configured Exchange Server URL, whose mailbox has moved to Exchange Online. It shows the `supportedRuntime` setting a .NET Framework 3.5 application needs and `SUNSETLESS_BRIDGE_ALL_HOSTS`. It has its own settings, listed in its README |
-| [Component.Net8](samples/Component.Net8) | a mail component that references the package and supplies its own license key with `SunsetlessEws.UseComponentLicense`, and a .NET 8 application that uses it without a key of its own. It has its own settings, listed in its README |
-| [NETStandardPort.Net8](samples/NETStandardPort.Net8) | `Sunsetless.Ews.NETStandard` on .NET 8: the async API of the .NET Standard port, three folders read at the same time, the calendar for the next week, and a draft with a file attachment that is saved, read back and deleted |
+| [Component.Net10](samples/Component.Net10) | a mail component that references the package and supplies its own license key with `SunsetlessEws.UseComponentLicense`, and a .NET 10 application that uses it without a key of its own. It has its own settings, listed in its README |
+| [NETStandardPort.Net10](samples/NETStandardPort.Net10) | `Sunsetless.Ews.NETStandard` on .NET 10: the async API of the .NET Standard port, three folders read at the same time, the calendar for the next week, and a draft with a file attachment that is saved, read back and deleted |
 
 To run one of the others, set the four `SUNSETLESS_*` variables above and these:
 
@@ -94,7 +94,7 @@ To run one of the others, set the four `SUNSETLESS_*` variables above and these:
 Then:
 
 ```
-dotnet run --project samples/MailAndCalendar.Net8
+dotnet run --project samples/MailAndCalendar.Net10
 ```
 
 The MailAndCalendar and NETStandardPort samples each create one draft in the mailbox and delete it. The InboxSync sample only reads.

@@ -1,6 +1,6 @@
-# MailAndCalendar.Net8
+# MailAndCalendar.Net10
 
-An EWS Managed API console application on .NET 8 that:
+An EWS Managed API console application on .NET 10 that:
 
 1. lists the five newest messages in the Inbox;
 2. finds unread messages from the last 30 days, sorted by importance and then by date;
